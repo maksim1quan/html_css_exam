@@ -1,0 +1,294 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f4f6f9;
+    --panel: #ffffff;
+    --panel_alt: #e9eff6;
+    --text: #141c26;
+    --muted: #526074;
+    --orange: #e67700;
+    --tag_new: #2b8a3e;
+    --tag_3d: #1d4ed8;
+    --tag_last: #c92a2a;
+    --line: #d4dde8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    width: min(1140px, 100% - 32px);
+    margin: 0 auto;
+}
+
+
+
+
+
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--panel);
+    border-bottom: 1px solid var(--line);
+}
+
+.header_inner {
+    width: min(1140px, 100% - 32px);
+    margin: 0 auto;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.logo:hover {
+    color: var(--orange);
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav_link {
+    color: var(--text);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav_link:hover {
+    background-color: var(--panel_alt);
+    color: var(--orange);
+}
+
+
+
+
+
+
+
+
+.banner {
+    padding: 64px 0;
+    background-color: var(--panel);
+    border-bottom: 1px solid var(--line);
+}
+
+.banner_inner {
+    width: min(1140px, 100% - 32px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.banner_inner h1 {
+    font-size: clamp(1.85rem, 4vw, 2.65rem);
+    line-height: 1.2;
+}
+
+.banner_text {
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.banner_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    background-color: var(--orange);
+    color: var(--panel);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+
+
+
+
+
+.section {
+    padding: 52px 0;
+}
+
+.section h2 {
+    font-size: 1.65rem;
+    margin-bottom: 22px;
+}
+
+
+
+
+
+
+
+
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--orange);
+}
+
+.cover_1,
+.cover_2,
+.cover_3,
+.cover_4,
+.cover_5,
+.cover_6 {
+    position: relative;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--panel_alt);
+}
+
+.card_tag_new,
+.card_tag_3d,
+.card_tag_last {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--panel);
+}
+.card_tag_new {
+    background-color: var(--tag_new);
+}
+.card_tag_3d {
+    background-color: var(--tag_3d);
+}
+.card_tag_last {
+    background-color: var(--tag_last);
+}
+
+.card_photo {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.card_info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card_text,
+.card_rating {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+
+
+
+
+
+
+.table_box {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.time_table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--panel);
+}
+
+.time_table th,
+.time_table td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+.time_table th {
+    background-color: var(--panel_alt);
+}
+
+.time_table tbody tr:hover {
+    background-color: var(--panel_alt);
+}
+
+
+
+
+
+
+.footer {
+    background-color: var(--panel);
+    border-top: 1px solid var(--line);
+    padding: 18px 0;
+}
+
+.bottom {
+    width: min(1140px, 100% - 32px);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.94rem;
+}
